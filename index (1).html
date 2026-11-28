@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A2 Steps – Luyện tiếng Anh trình độ A2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F6FB;--card:#fff;--ink:#1B2440;--mute:#5B6584;--line:#DCE1EE;--pri:#4B4DED;--pri-d:#3638C4;--sun:#FFB627;--ok:#17825E;--okbg:#E2F5EC;--bad:#C93550;--badbg:#FBE5E9;--r:14px}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#12162A;--card:#1B2140;--ink:#EEF0FA;--mute:#A4ACCB;--line:#2D345C;--pri:#8E90FF;--pri-d:#A9ABFF;--ok:#5ED4A5;--okbg:#17352B;--bad:#FF8CA0;--badbg:#3E1D28}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;font:400 16px/1.6 Lexend,system-ui,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);padding-top:env(safe-area-inset-top,0px);display:flex;min-height:100vh}
+a{color:var(--pri)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+nav{width:232px;flex:none;padding:24px 16px;position:sticky;top:0;height:100vh;border-right:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;gap:4px}
+.logo{font-weight:700;font-size:20px;padding:0 10px 18px;display:flex;align-items:center;gap:10px}
+.logo i{width:30px;height:30px;border-radius:9px;background:var(--pri);display:grid;place-items:center;color:#fff;font-style:normal;font-size:14px}
+nav a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:500}
+nav a:hover{background:var(--bg)}
+nav a[aria-current=page]{background:var(--pri);color:#fff}
+nav a .tick{margin-left:auto;font-size:13px;color:var(--ok);font-weight:700}
+nav a[aria-current=page] .tick{color:#fff}
+main{flex:1;min-width:0;padding:36px clamp(16px,4vw,56px) 64px;max-width:960px}
+section{display:none}section.on{display:block}
+h1{font-size:clamp(28px,4.4vw,44px);line-height:1.15;margin:0 0 12px;letter-spacing:-.02em}
+h2{font-size:24px;margin:0 0 6px}
+h3{font-size:17px;margin:0 0 8px}
+.lead{color:var(--mute);max-width:60ch;margin:0 0 24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;margin-bottom:18px}
+.btn{font:inherit;font-weight:600;border:0;background:var(--pri);color:#fff;padding:10px 18px;border-radius:10px;cursor:pointer}
+.btn:hover{background:var(--pri-d)}
+.btn.ghost{background:transparent;color:var(--pri);border:1.5px solid var(--pri)}
+.btn.ghost:hover{background:var(--bg)}
+.btn.sun{background:var(--sun);color:#1B2440}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.path{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin:28px 0;position:relative}
+.path:before{content:"";position:absolute;left:10%;right:10%;top:27px;height:4px;background:var(--line);border-radius:4px}
+.stop{position:relative;text-align:center;text-decoration:none;color:var(--ink);font-weight:500;font-size:14px}
+.stop b{display:grid;place-items:center;width:56px;height:56px;margin:0 auto 8px;border-radius:50%;background:var(--card);border:3px solid var(--line);font-size:22px;position:relative}
+.stop.done b{border-color:var(--ok);background:var(--okbg)}
+.stop:hover b{border-color:var(--pri)}
+.stop small{display:block;color:var(--mute);font-weight:400;font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.q{padding:16px 0;border-top:1px solid var(--line)}.q:first-child{border-top:0;padding-top:0}
+.qt{margin:0 0 10px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer}
+.opt:hover{border-color:var(--pri)}
+.opt input{accent-color:var(--pri);width:18px;height:18px}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.why{margin:8px 0 0;color:var(--mute);font-size:14px}
+.bar{display:flex;gap:14px;align-items:center;margin-top:12px}
+.score{font-weight:700}
+.passage{font-size:17px;line-height:1.8;max-width:62ch;background:var(--bg);border-radius:10px;padding:16px 18px;margin:12px 0 20px}
+.tr{background:var(--bg);border-radius:10px;padding:12px 14px;margin:10px 0;font-size:15px}
+select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:8px 10px}
+textarea{width:100%;min-height:200px;resize:vertical;line-height:1.7}
+.say{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+.say p{margin:0}.say .vi{color:var(--mute);font-size:14px}
+.w-ok{color:var(--ok);font-weight:600}.w-bad{color:var(--bad);font-weight:600;text-decoration:underline wavy}
+.res{margin-top:10px;font-size:15px}
+.meter{height:10px;border-radius:6px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--sun);transition:width .3s}
+.meter.full i{background:var(--ok)}
+.timer{font-weight:700;font-size:22px;font-variant-numeric:tabular-nums}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:6px 0}
+.chk input{accent-color:var(--pri);margin-top:6px;width:18px;height:18px}
+.note{font-size:14px;color:var(--mute)}
+.brk{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:14px}
+.brk div{background:var(--bg);border-radius:10px;padding:10px 12px}.brk b{font-size:20px;display:block}
+@media(max-width:760px){
+ body{display:block}
+ nav{position:fixed;z-index:20;top:auto;bottom:0;left:0;right:0;width:auto;height:auto;flex-direction:row;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));border-right:0;border-top:1px solid var(--line);justify-content:space-around}
+ .logo{display:none}
+ nav a{flex-direction:column;gap:0;padding:6px 8px;font-size:11px;border-radius:8px}
+ nav a .tick{display:none}
+ main{padding-bottom:100px}
+ .path{grid-template-columns:repeat(5,1fr)}.stop{font-size:12px}.stop b{width:44px;height:44px;font-size:18px}.path:before{top:21px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav aria-label="Điều hướng chính">
+ <div class="logo"><i>A2</i>A2 Steps</div>
+ <a href="#home" data-v="home"><span>🏠</span>Trang chủ</a>
+ <a href="#listening" data-v="listening"><span>🎧</span>Nghe<span class="tick"></span></a>
+ <a href="#speaking" data-v="speaking"><span>🎤</span>Nói<span class="tick"></span></a>
+ <a href="#reading" data-v="reading"><span>📖</span>Đọc<span class="tick"></span></a>
+ <a href="#writing" data-v="writing"><span>✏️</span>Viết<span class="tick"></span></a>
+ <a href="#test" data-v="test"><span>📝</span>Kiểm tra<span class="tick"></span></a>
+</nav>
+<main>
+<section id="home">
+ <h1>Luyện tiếng Anh A2,<br>từng bước một.</h1>
+ <p class="lead">Bốn kỹ năng nghe, nói, đọc, viết và một bài kiểm tra tổng hợp. Mỗi bài ngắn, có đáp án và giải thích ngay. Tiến độ được lưu trên máy của bạn.</p>
+ <div class="path" id="path"></div>
+ <div class="stats">
+  <div class="card"><h3>Gợi ý lộ trình</h3><p class="note" style="margin:0">Mỗi ngày 20 phút: nghe 1 bài, nói 3 câu, đọc 1 bài. Cuối tuần viết 1 đoạn rồi làm bài kiểm tra.</p></div>
+  <div class="card"><h3>Điểm kiểm tra cao nhất</h3><p style="font-size:32px;font-weight:700;margin:0" id="best">–</p></div>
+ </div>
+ <p class="note">Mẹo: dùng Chrome hoặc Edge để luyện nói có chấm phát âm. Bật loa hoặc tai nghe khi làm bài nghe.</p>
+</section>
+
+<section id="listening">
+ <h1>Nghe</h1>
+ <p class="lead">Nghe từng đoạn hội thoại ngắn, chọn tốc độ phù hợp, rồi trả lời câu hỏi. Chỉ xem lời thoại sau khi đã thử nghe.</p>
+ <div id="lis"></div>
+</section>
+
+<section id="speaking">
+ <h1>Nói</h1>
+ <p class="lead">Nghe mẫu, bấm “Nói” và đọc to câu đó. Từ nào đúng sẽ hiện màu xanh, từ nào chưa nhận ra sẽ gạch đỏ.</p>
+ <div id="spk"></div>
+</section>
+
+<section id="reading">
+ <h1>Đọc</h1>
+ <p class="lead">Đọc đoạn văn một lần để hiểu ý chính, sau đó đọc lại để tìm chi tiết trả lời câu hỏi.</p>
+ <div class="card"><h2>Sam’s weekend</h2><div class="passage">Sam is thirteen and lives in Da Nang with his parents and his little sister, Lan. On weekends, he gets up late. In the morning, he helps his father cook breakfast. Then he does his homework for one hour. In the afternoon, he plays football with his friends in the park near his house. Sometimes it rains, so he stays at home and reads comic books. On Sunday evening, the whole family has dinner at his grandmother’s house.</div><div id="rd"></div></div>
+</section>
+
+<section id="writing">
+ <h1>Viết</h1>
+ <p class="lead">Viết 40 đến 60 từ. Dùng câu đơn giản, đúng thì, rồi tự kiểm tra bằng danh sách bên dưới.</p>
+ <div class="card">
+  <div class="row" style="margin-bottom:12px"><label for="wp"><b>Đề bài:</b></label><select id="wp"></select></div>
+  <textarea id="wt" aria-label="Bài viết của bạn" placeholder="Bắt đầu viết ở đây…"></textarea>
+  <div class="row" style="margin:10px 0 6px;justify-content:space-between"><span id="wc" class="score">0 / 40–60 từ</span><span class="note" id="saved"></span></div>
+  <div class="meter" id="wm"><i style="width:0"></i></div>
+  <h3 style="margin-top:20px">Tự kiểm tra</h3>
+  <label class="chk"><input type="checkbox"><span>Mỗi câu bắt đầu bằng chữ hoa và kết thúc bằng dấu chấm.</span></label>
+  <label class="chk"><input type="checkbox"><span>Động từ đúng thì và đúng ngôi (he goes, she likes).</span></label>
+  <label class="chk"><input type="checkbox"><span>Có ít nhất 2 từ nối: and, but, because, then.</span></label>
+  <label class="chk"><input type="checkbox"><span>Đã đọc lại một lần và sửa lỗi chính tả.</span></label>
+  <div class="row" style="margin-top:14px"><button class="btn" id="wsave">Lưu bài</button><button class="btn ghost" id="wcopy">Sao chép</button><button class="btn ghost" id="wmodel">Xem bài mẫu</button></div>
+  <div class="tr" id="wmodeltxt" hidden></div>
+ </div>
+</section>
+
+<section id="test">
+ <h1>Kiểm tra</h1>
+ <p class="lead">12 câu gồm ngữ pháp, từ vựng, đọc và nghe. Thời gian 15 phút. Bạn có thể nộp bài sớm.</p>
+ <div class="card" id="tstart"><div class="row"><button class="btn sun" id="tgo">Bắt đầu làm bài</button><span class="note">Đồng hồ chạy ngay khi bạn bấm.</span></div></div>
+ <div class="card" id="tbox" hidden><div class="row" style="justify-content:space-between;margin-bottom:14px"><h2 style="margin:0">Bài kiểm tra A2</h2><span class="timer" id="tt">15:00</span></div><div id="tq"></div><div id="tres"></div></div>
+</section>
+</main>
+
+<script>
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function speak(t,rate){if(!("speechSynthesis" in window)){alert("Trình duyệt này chưa hỗ trợ phát giọng đọc. Hãy thử Chrome hoặc Edge.");return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=rate||.85;speechSynthesis.speak(u)}
+const SK=[["listening","🎧","Nghe"],["speaking","🎤","Nói"],["reading","📖","Đọc"],["writing","✏️","Viết"],["test","📝","Kiểm tra"]];
+function done(k){const d=store.get("done",{});d[k]=1;store.set("done",d);paint()}
+function paint(){const d=store.get("done",{});
+ $("#path").innerHTML=SK.map(s=>`<a class="stop ${d[s[0]]?"done":""}" href="#${s[0]}"><b>${d[s[0]]?"✓":s[1]}</b>${s[2]}<small>${d[s[0]]?"Đã làm":"Chưa làm"}</small></a>`).join("");
+ SK.forEach(s=>{const t=document.querySelector(`nav [data-v=${s[0]}] .tick`);if(t)t.textContent=d[s[0]]?"✓":""});
+ const b=store.get("best",null);$("#best").textContent=b==null?"–":b+" / 12"}
+
+let qid=0;
+function quiz(el,items,cb){const id="q"+(++qid)+"_";
+ el.innerHTML=items.map((it,i)=>`<div class="q">${it.say?`<button class="btn ghost" data-say="${i}" style="margin-bottom:10px">▶ Nghe câu</button>`:""}<p class="qt"><b>${i+1}.</b> ${it.q}</p><div class="opts">${it.o.map((o,j)=>`<label class="opt"><input type="radio" name="${id+i}" value="${j}"><span>${o}</span></label>`).join("")}</div><p class="why" hidden></p></div>`).join("")+`<div class="bar"><button class="btn" data-check>Chấm điểm</button><span class="score" aria-live="polite"></span></div>`;
+ el.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>speak(items[b.dataset.say].say,.8));
+ const btn=el.querySelector("[data-check]");
+ btn.onclick=()=>{let s=0;const res=[];
+  items.forEach((it,i)=>{const sel=el.querySelector(`input[name=${id+i}]:checked`),q=el.querySelectorAll(".q")[i],labs=q.querySelectorAll(".opt");
+   labs.forEach((l,j)=>{l.querySelector("input").disabled=true;if(j===it.a)l.classList.add("ok");else if(sel&&+sel.value===j)l.classList.add("bad")});
+   const right=sel&&+sel.value===it.a;if(right)s++;res.push({skill:it.skill,right});
+   if(it.why){const w=q.querySelector(".why");w.hidden=false;w.textContent=(right?"Đúng. ":"Đáp án: "+it.o[it.a]+". ")+it.why}});
+  btn.disabled=true;el.querySelector(".score").textContent=`Kết quả: ${s} / ${items.length}`;cb&&cb(s,res)}}
+
+const LIS=[
+{t:"At the café",tx:"Waiter: Good morning. What would you like? Anna: A cup of tea and a cheese sandwich, please. Waiter: Anything else? Anna: No, thank you. How much is it? Waiter: That’s four dollars fifty. Anna: Here you are. Waiter: Thank you. Have a nice day!",
+ qs:[{q:"What does Anna order?",o:["Tea and a cheese sandwich","Coffee and a cake","Juice and a salad"],a:0,why:"Anna nói: a cup of tea and a cheese sandwich."},{q:"How much does it cost?",o:["$14","$4.50","$5.40"],a:1,why:"“Four dollars fifty” là $4.50."},{q:"Does Anna want anything else?",o:["Yes, a cake","Yes, a juice","No"],a:2,why:"Cô ấy trả lời: No, thank you."}]},
+{t:"Weekend plans",tx:"Tom: What are you doing on Saturday? Mia: I’m going to the park with my sister. We’re having a picnic at twelve o’clock. Do you want to come? Tom: I can’t. I have football practice in the morning, and in the afternoon I’m visiting my grandmother.",
+ qs:[{q:"Where is Mia going on Saturday?",o:["To the beach","To the park","To the cinema"],a:1,why:"Mia: I’m going to the park."},{q:"What time is the picnic?",o:["At 2:00","At 12:00","At 10:00"],a:1,why:"Twelve o’clock là 12:00."},{q:"What is Tom doing in the afternoon?",o:["Playing football","Doing homework","Visiting his grandmother"],a:2,why:"Buổi sáng Tom tập bóng đá, buổi chiều thăm bà."}]}];
+$("#lis").innerHTML=LIS.map((s,i)=>`<div class="card"><h2>${s.t}</h2><div class="row" style="margin:10px 0"><button class="btn" data-p="${i}">▶ Phát bài nghe</button><label class="note">Tốc độ <select data-r="${i}"><option value="0.7">Chậm</option><option value="0.85" selected>Vừa</option><option value="1">Bình thường</option></select></label><button class="btn ghost" data-t="${i}">Xem lời thoại</button></div><div class="tr" id="tx${i}" hidden>${s.tx}</div><div id="lq${i}"></div></div>`).join("");
+let lisDone=0;
+LIS.forEach((s,i)=>{document.querySelector(`[data-p="${i}"]`).onclick=()=>speak(s.tx,+document.querySelector(`[data-r="${i}"]`).value);
+ document.querySelector(`[data-t="${i}"]`).onclick=()=>{const t=$("#tx"+i);t.hidden=!t.hidden};
+ quiz($("#lq"+i),s.qs,()=>{if(++lisDone===LIS.length)done("listening")})});
+
+const SPK=[["Hello, my name is Linh. Nice to meet you.","Xin chào, tôi tên là Linh. Rất vui được gặp bạn."],["Could you speak more slowly, please?","Bạn có thể nói chậm hơn được không?"],["I usually get up at six o’clock.","Tôi thường dậy lúc 6 giờ."],["Where is the nearest bus stop?","Trạm xe buýt gần nhất ở đâu?"],["I’d like a glass of water, please.","Cho tôi một ly nước."],["My favourite subject is English because it is fun.","Môn tôi thích nhất là tiếng Anh vì nó vui."]];
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const norm=t=>t.toLowerCase().replace(/[’']/g,"'").replace(/[^a-z' ]/g,"").split(/\s+/).filter(Boolean);
+$("#spk").innerHTML=(SR?"":`<div class="card note">Trình duyệt này chưa hỗ trợ chấm phát âm. Bạn vẫn có thể nghe mẫu và đọc theo (shadowing), hoặc mở trang bằng Chrome/Edge.</div>`)+SPK.map((p,i)=>`<div class="card"><div class="say"><div><p><b>${p[0]}</b></p><p class="vi">${p[1]}</p></div><div class="row"><button class="btn ghost" data-l="${i}">▶ Nghe mẫu</button>${SR?`<button class="btn" data-m="${i}">🎤 Nói</button>`:""}</div></div><div class="res" id="sr${i}" aria-live="polite"></div></div>`).join("");
+SPK.forEach((p,i)=>{document.querySelector(`[data-l="${i}"]`).onclick=()=>speak(p[0],.8);
+ const m=document.querySelector(`[data-m="${i}"]`);if(!m)return;
+ m.onclick=()=>{const out=$("#sr"+i);const r=new SR();r.lang="en-US";r.interimResults=false;out.textContent="Đang nghe… hãy nói thật rõ.";
+  r.onresult=e=>{const heard=norm(e.results[0][0].transcript),set=new Set(heard);let ok=0;
+   const html=p[0].split(" ").map(w=>{const n=norm(w)[0];if(!n)return w;if(set.has(n)){ok++;return `<span class="w-ok">${w}</span>`}return `<span class="w-bad">${w}</span>`}).join(" ");
+   const total=norm(p[0]).length,pc=Math.round(ok/total*100);
+   out.innerHTML=`${html}<br>Khớp ${pc}%. ${pc>=80?"Rất tốt!":"Nghe lại mẫu và thử lần nữa, chú ý các từ gạch đỏ."}`;
+   const c=store.get("spk",{});c[i]=Math.max(c[i]||0,pc);store.set("spk",c);if(Object.values(c).filter(v=>v>=60).length>=3)done("speaking")};
+  r.onerror=e=>{out.textContent=e.error==="not-allowed"?"Hãy cho phép dùng micro rồi thử lại.":"Chưa nghe rõ. Thử lại nhé."};r.start()}});
+
+quiz($("#rd"),[
+{q:"Who does Sam live with?",o:["His grandmother","His parents and sister","His friends"],a:1,why:"Câu đầu: with his parents and his little sister, Lan."},
+{q:"What does Sam do after breakfast?",o:["Plays football","Reads comics","Does homework"],a:2,why:"Then he does his homework for one hour."},
+{q:"Where does he play football?",o:["In the park","At school","At home"],a:0,why:"In the park near his house."},
+{q:"What does he do when it rains?",o:["Goes shopping","Reads comic books","Cooks dinner"],a:1,why:"Sometimes it rains, so he stays at home and reads comic books."},
+{q:"Where does the family have dinner on Sunday?",o:["At a restaurant","At home","At his grandmother’s house"],a:2,why:"On Sunday evening, the whole family has dinner at his grandmother’s house."}],()=>done("reading"));
+
+const WP=[["Describe your daily routine. What do you do in the morning, afternoon and evening?","I usually get up at six o’clock. I have breakfast with my family and then I go to school by bike. In the afternoon, I do my homework and play badminton with my friends. In the evening, I help my mother cook dinner and we watch TV together. I go to bed at ten o’clock because I need to sleep well."],["Write an email to a friend about your last holiday. Where did you go and what did you do?","Hi Ben, Last summer I went to Hue with my family. We stayed in a small hotel near the river. We visited the old city and ate local food. The weather was hot, but we had a lot of fun. I took many photos. Next year, I want to go to Hoi An. Write back soon! Linh"]];
+$("#wp").innerHTML=WP.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join("");
+const cnt=()=>($("#wt").value.trim().match(/\S+/g)||[]).length;
+function wupd(){const n=cnt();$("#wc").textContent=`${n} / 40–60 từ`;const m=$("#wm");m.firstElementChild.style.width=Math.min(100,n/60*100)+"%";m.classList.toggle("full",n>=40&&n<=60)}
+function wload(){$("#wt").value=store.get("w"+$("#wp").value,"");$("#wmodeltxt").hidden=true;wupd()}
+$("#wp").onchange=wload;$("#wt").oninput=wupd;wload();
+$("#wsave").onclick=()=>{store.set("w"+$("#wp").value,$("#wt").value);$("#saved").textContent="Đã lưu.";if(cnt()>=40)done("writing")};
+$("#wcopy").onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText($("#wt").value).then(()=>{$("#saved").textContent="Đã sao chép."})};
+$("#wmodel").onclick=()=>{const t=$("#wmodeltxt");t.textContent=WP[$("#wp").value][1];t.hidden=!t.hidden};
+
+const TEST=[
+{skill:"Ngữ pháp",q:"She ___ to school by bike every day.",o:["go","goes","going"],a:1,why:"Chủ ngữ he/she/it thêm -s ở hiện tại đơn."},
+{skill:"Ngữ pháp",q:"There ___ two books on the table.",o:["is","are","be"],a:1,why:"Danh từ số nhiều dùng “are”."},
+{skill:"Ngữ pháp",q:"Be quiet! We ___ TV now.",o:["watch","are watching","watched"],a:1,why:"“Now” báo hiệu hiện tại tiếp diễn."},
+{skill:"Ngữ pháp",q:"My sister is ___ than me.",o:["tall","taller","tallest"],a:1,why:"So sánh hơn của tính từ ngắn: tall → taller."},
+{skill:"Từ vựng",q:"You use ___ to cut paper.",o:["a pillow","scissors","a spoon"],a:1,why:"Scissors là cái kéo."},
+{skill:"Từ vựng",q:"The opposite of “cheap” is ___.",o:["expensive","small","fast"],a:0,why:"Cheap (rẻ) trái nghĩa với expensive (đắt)."},
+{skill:"Từ vựng",q:"A ___ works in a hospital and helps sick people.",o:["farmer","doctor","driver"],a:1,why:"Doctor là bác sĩ."},
+{skill:"Đọc",q:"Dear Ben, I’m on holiday in Hue. It is hot and sunny. Yesterday we visited the old city. Tomorrow we’re going to the beach. See you soon, Mai.<br><br>Where is Mai now?",o:["In Hue","At the beach","At home"],a:0,why:"Mai viết: I’m on holiday in Hue."},
+{skill:"Đọc",q:"(Theo email của Mai) What is Mai doing tomorrow?",o:["Visiting the old city","Going to the beach","Coming home"],a:1,why:"Tomorrow we’re going to the beach."},
+{skill:"Nghe",say:"I get up at half past six and walk to school.",q:"What time does he get up?",o:["6:00","6:30","7:30"],a:1,why:"Half past six là 6:30."},
+{skill:"Nghe",say:"The bank is next to the supermarket, opposite the library.",q:"Where is the bank?",o:["Opposite the supermarket","Next to the supermarket","Next to the library"],a:1,why:"The bank is next to the supermarket."},
+{skill:"Nghe",say:"She has two brothers and one sister.",q:"How many brothers does she have?",o:["One","Two","Three"],a:1,why:"Two brothers, one sister."}];
+let tm=null;
+function tstop(){clearInterval(tm)}
+$("#tgo").onclick=()=>{$("#tstart").hidden=true;$("#tbox").hidden=false;$("#tres").innerHTML="";let left=900;
+ const show=()=>{$("#tt").textContent=String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0")};show();
+ quiz($("#tq"),TEST,(s,res)=>{tstop();const by={};res.forEach(r=>{by[r.skill]=by[r.skill]||[0,0];by[r.skill][1]++;if(r.right)by[r.skill][0]++});
+  const lv=s>=10?"Rất tốt. Bạn đã sẵn sàng chuyển sang B1.":s>=7?"Khá tốt. Ôn lại các phần còn sai.":"Hãy luyện thêm các kỹ năng bên dưới rồi làm lại.";
+  $("#tres").innerHTML=`<div class="card" style="margin-top:18px"><h3>${s} / 12 — ${lv}</h3><div class="brk">${Object.entries(by).map(([k,v])=>`<div>${k}<b>${v[0]}/${v[1]}</b></div>`).join("")}</div><div class="row" style="margin-top:14px"><button class="btn" id="tre">Làm lại</button></div></div>`;
+  const b=store.get("best",null);if(b==null||s>b)store.set("best",s);done("test");
+  $("#tre").onclick=()=>{$("#tbox").hidden=true;$("#tstart").hidden=false}});
+ tstop();tm=setInterval(()=>{left--;show();if(left<=0){tstop();const b=$("#tq [data-check]");if(b&&!b.disabled)b.click()}},1000)};
+
+function route(){let v=(location.hash||"#home").slice(1);if(!document.getElementById(v))v="home";
+ document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===v));
+ document.querySelectorAll("nav a").forEach(a=>a.toggleAttribute("aria-current",a.dataset.v===v)||0);
+ document.querySelectorAll("nav a").forEach(a=>a.dataset.v===v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+ if("speechSynthesis" in window)speechSynthesis.cancel();window.scrollTo(0,0)}
+addEventListener("hashchange",route);paint();route();
+</script>
+</body>
+</html>
